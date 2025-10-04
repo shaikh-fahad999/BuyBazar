@@ -1,0 +1,256 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+    background: #eef2f3;
+    color: #333;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(45deg, #0077ff, #00c6ff);
+    color: white;
+    padding: 18px 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.cart {
+    font-size: 18px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+/* Controls (Search, Category, Sort) */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Product Section */
+main {
+    padding: 20px 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.product h3 {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.product p {
+    margin: 8px 0;
+    font-size: 18px;
+    color: #0077ff;
+    font-weight: bold;
+}
+
+/* Quantity Selector */
+.quantity {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity button {
+    padding: 2px 8px;
+    font-size: 14px;
+    background: #0077ff;
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+
+.quantity span {
+    min-width: 25px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Buttons */
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: linear-gradient(45deg, #0077ff, #00c6ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #005fcc, #00aaff);
+    transform: translateY(-3px);
+}
+
+
+
+#checkout-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+}
+#toggle-cart {
+    margin: 20px auto;
+    display: block;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #0077ff, #00c6ff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+}
+
+#toggle-cart:hover {
+    background: linear-gradient(45deg, #005fcc, #00aaff);
+}
+    
+
+/* Checkout Form */
+.checkout-form {
+    display: none;
+    background: white;
+    margin: 20px 25px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.checkout-form button {
+    width: 48%;
+    margin: 5px 1%;
+    padding: 10px;
+}
+
+/* Toast */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0077ff;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
+
+footer {
+    background: linear-gradient(45deg, #0077ff, #00c6ff);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 30px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+}
+
+footer .footer-content p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 6px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ffe600;
+}
+
